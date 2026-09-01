@@ -1,0 +1,7 @@
+#+title: NUS Beamer Theme
+
+This repository contains the NUS Beamer (colour) themes.
+
+The main files of the repository are =dtx= files, which will then be used to build
+the corresponding =sty= and all other auxiliary files necessary for the theme to
+work, as well as the corresponding =pdf= documentations and READMEs.
