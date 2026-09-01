@@ -1,0 +1,320 @@
+% \iffalse meta-comment
+% vim: textwidth=75
+%<*internal>
+\iffalse
+%</internal>
+%<*readme>
+|
+-------------------:| ----------------------------------------------------------
+beamercolorthemenus:| NUS color theme for Beamer
+             Author:| Arif Er
+             E-mail:| arif.er@u.nus.edu
+            License:| Released under the LaTeX Project Public License v1.3c or later
+                See:| http://www.latex-project.org/lppl.txt
+
+Short description:
+A Beamer color theme following the NUS color reference.
+%</readme>
+%<*internal>
+\fi
+\def\nameofplainTeX{plain}
+\ifx\fmtname\nameofplainTeX\else
+  \expandafter\begingroup
+\fi
+%</internal>
+%<*install>
+\input docstrip.tex
+\keepsilent
+\askforoverwritefalse
+\preamble
+-------------------:| ----------------------------------------------------------
+beamercolorthemenus:| NUS color theme for Beamer
+             Author:| Arif Er
+             E-mail:| arif.er@u.nus.edu
+            License:| Released under the LaTeX Project Public License v1.3c or later
+                See:| http://www.latex-project.org/lppl.txt
+
+\endpreamble
+\postamble
+
+Copyright (C) 2026 by Arif Er <arif.er@u.nus.edu>
+
+This work is derived from the Beamer Dove color theme,
+part of the Beamer package by Till Tantau, Joseph Wright,
+and Vedran Miletic, released under the LPPL.
+
+This work may be distributed and/or modified under the
+conditions of the LaTeX Project Public License (LPPL), either
+version 1.3c of this license or (at your option) any later
+version.  The latest version of this license is in the file:
+
+http://www.latex-project.org/lppl.txt
+
+This work is "maintained" (as per LPPL maintenance status) by
+Arif Er.
+
+This work consists of the file beamercolorthemenus.dtx and a Makefile.
+Running "make" generates the derived files README, beamercolorthemenus.pdf and beamercolorthemenus.sty.
+Running "make inst" installs the files in the user's TeX tree.
+Running "make install" installs the files in the local TeX tree.
+
+\endpostamble
+
+\usedir{tex/latex/beamercolorthemenus}
+\generate{
+  \file{\jobname.sty}{\from{\jobname.dtx}{package}}
+}
+%</install>
+%<install>\endbatchfile
+%<*internal>
+\usedir{source/latex/beamercolothemenus}
+\generate{
+  \file{\jobname.ins}{\from{\jobname.dtx}{install}}
+}
+\nopreamble\nopostamble
+\usedir{doc/latex/beamercolorthemenus}
+\generate{
+  \file{README.txt}{\from{\jobname.dtx}{readme}}
+}
+\ifx\fmtname\nameofplainTeX
+  \expandafter\endbatchfile
+\else
+  \expandafter\endgroup
+\fi
+%</internal>
+% \fi
+%
+% \iffalse
+%<*driver>
+\ProvidesFile{\jobname.dtx}
+%</driver>
+%<package>\NeedsTeXFormat{LaTeX2e}[2021/11/02]
+%<package>\ProvidesPackage{beamercolorthemenus}
+%<*package>
+    [2026/05/23 v0.1 beamercolorthemenus: Initial theme]
+%</package>
+%
+%<*driver>
+\documentclass{ltxdoc}
+\usepackage[a4paper,margin=25mm,left=50mm,nohead]{geometry}
+\usepackage[numbered]{hypdoc}
+\EnableCrossrefs
+\CodelineIndex
+\RecordChanges
+\begin{document}
+  \DocInput{\jobname.dtx}
+\end{document}
+%</driver>
+% \fi
+%
+% \GetFileInfo{\jobname.dtx}
+% \DoNotIndex{\newcommand,\newenvironment}
+%
+%\title{\textsf{beamercolorthemenus} --- A Beamer Color Theme\thanks{This file
+%   describes version \fileversion, last revised \filedate.}
+%}
+%\author{Arif Er\thanks{E-mail: arif.er@u.nus.edu}}
+%\date{Released \filedate}
+%
+%\maketitle
+%
+% \changes{v0.1}{2026/05/23}{First settings}
+%
+% \begin{abstract}
+% A Beamer color theme following the NUS color reference.
+% \end{abstract}
+%
+% \section{Introduction}
+%
+% A Beamer color theme following the \href{https://www.nus.edu.sg/identity/guidelines/corporate-colours}{NUS color reference}.
+% This theme is based on the \href{https://mirrors.ctan.org/macros/latex/contrib/beamer/base/themes/color/beamercolorthemedove.sty}{Dove color theme} from the Beamer package by Till Tantau, Joseph Wright, and Vedran Miletic, released under the \href{http://www.latex-project.org/lppl.txt}{LPPL v1.3c}.
+%
+% \section{Usage}
+%
+% To add this to your Beamer presentation, simply add the following in the preamble:
+% \begin{verbatim}
+% \usecolortheme{nus}
+% \end{verbatim}
+%
+%
+% \StopEventually{}
+%
+% \section{Colour Definitions}
+%
+% \iffalse
+%<*package>
+% \fi
+%
+% We define the colours using both RGB and CMYK codes.
+%
+%    \begin{macrocode}
+\RequirePackage{xcolor}
+%    \end{macrocode}
+%
+% \subsection{Orange}
+%
+%    \begin{macrocode}
+\definecolor{nusorange}{RGB/cmyk}{239,124,0/0,0.6,1,0}
+%    \end{macrocode}
+%
+% \subsection{Blue}
+%
+%    \begin{macrocode}
+\definecolor{nusblue}{RGB/cmyk}{0,61,124/1,0.7,0,0.3}
+%    \end{macrocode}
+%
+% \subsection{Warm Gray}
+%
+%    \begin{macrocode}
+\definecolor{nusgrey}{RGB/cmyk}{235,235,230/0,0,0,.1}
+\colorlet{nusgray}{nusgrey}
+%    \end{macrocode}
+%
+% \subsection{Greens}
+%
+%    \begin{macrocode}
+\definecolorset{RGB/cmyk}{nus}{}{%
+    lightgreen, 205,250,225/.23,  0, .20,   0;%
+    green,       20,185,120/.73,  0, .67,   0;%
+    darkgreen,    0, 70, 40/.93,.43, .92, .52%
+    }
+%    \end{macrocode}
+%
+% \subsection{Additional colours}
+%
+%    \begin{macrocode}
+\definecolorset{RGB/cmyk}{nus}{}{%
+    yellow,    200,155, 20/.20, .36, .98, .08;%
+    red,       190, 60, 55/.19, .86, .77, .08;%
+    lilla,     120,  0, 80/.48,   1, .27, .31;%
+    lightgrey, 216,208,199/  0, .03, .07, .15%
+    }
+\colorlet{nuslightgray}{nuslightgrey}
+%    \end{macrocode}
+%
+% \section{Beamer Settings}
+%
+% Here, we finally set the default colour theming.
+% This colour theme is only valid for the \verb|presentation| mode.
+%
+%    \begin{macrocode}
+\mode<presentation>
+%    \end{macrocode}
+%
+% \subsection{Text Colours}
+%
+% These are the colours for the different text types.
+%
+%    \begin{macrocode}
+\setbeamercolor*{normal text}{fg=black,bg=white}
+\setbeamercolor*{alerted text}{fg=nusred}
+\setbeamercolor*{example text}{fg=black}
+\setbeamercolor*{structure}{fg=black}
+\setbeamercolor*{title}{fg=white,bg=nusblue}
+\setbeamercolor*{author}{fg=black}
+\setbeamercolor*{date}{fg=black}
+%    \end{macrocode}
+%
+% \subsection{Text Fonts}
+%
+% These are the font families for the different text types.
+%
+% \begin{macro}{\beamer@bftext@only}
+%    \begin{macrocode}
+\providecommand*{\beamer@bftext@only}{%
+  \relax
+  \ifmmode
+    \expandafter\beamer@bftext@warning
+  \else
+    \expandafter\bfseries
+  \fi
+}
+%    \end{macrocode}
+% \end{macro}
+%
+%
+% \begin{macro}{\beamer@bftext@warning}
+%    \begin{macrocode}
+\providecommand*{\beamer@bftext@warning}{%
+  \ClassWarning{beamer}
+    {Cannot use bold for alerted text in math mode}%
+}
+%    \end{macrocode}
+% \end{macro}
+%
+%    \begin{macrocode}
+\setbeamerfont{alerted text}{series=\beamer@bftext@only}
+\setbeamerfont{frametitle}{series=\beamer@bftext@only}
+\setbeamerfont{block title}{series=\centering\beamer@bftext@only}
+\setbeamerfont{framesubtitle}{series=\mdseries}
+\setbeamerfont{footline}{size=\scriptsize}
+%    \end{macrocode}
+%
+% \subsection{Colour Themes}
+%
+% These are the colours for the different segments of the presentation.
+%
+% \subsubsection{Header/Footer}
+%
+% The pallete can be understood as a list of four colours.
+% When there are multiple colour boxes in the header or footer, the colours are determined by the palette; the left most colour box will follow the ``primary'' palette, the next colour box will follow the ``secondary'' palette, and so on.
+% Here, we define the colours for this palette.
+%
+%    \begin{macrocode}
+\setbeamercolor{palette primary}{fg=nusblue,bg=white}
+\setbeamercolor{palette secondary}{fg=nusblue,bg=white}
+\setbeamercolor{palette tertiary}{fg=nusblue,bg=white}
+\setbeamercolor{palette quaternary}{fg=nusblue,bg=white}
+%    \end{macrocode}
+%
+% \subsubsection{Sidebar}
+%
+% The sidebar behaves just like the header and footer, where if there are multiple colour boxes, their colours are determined by a palette.
+% Here, we define the colours for this sidebar palette.
+%
+%    \begin{macrocode}
+\setbeamercolor{sidebar}{bg=black!20}
+\setbeamercolor{palette sidebar primary}{fg=black}
+\setbeamercolor{palette sidebar secondary}{fg=black}
+\setbeamercolor{palette sidebar tertiary}{fg=black}
+\setbeamercolor{palette sidebar quaternary}{fg=black}
+%    \end{macrocode}
+%
+% \subsubsection{Item}
+%
+% The colour for bullet points.
+%
+%    \begin{macrocode}
+\setbeamercolor{item projected}{fg=black,bg=black!20}
+%    \end{macrocode}
+%
+% \subsubsection{Block}
+%
+% Here, we define the colours for blocks.
+%
+%    \begin{macrocode}
+\setbeamercolor*{block body}{}
+\setbeamercolor*{block body alerted}{}
+\setbeamercolor*{block body example}{}
+\setbeamercolor*{block title}{parent=structure}
+\setbeamercolor*{block title alerted}{parent=alerted text}
+\setbeamercolor*{block title example}{parent=example text}
+\setbeamercolor*{titlelike}{parent=structure}
+%    \end{macrocode}
+%
+% \section{End of Theme}
+%
+% This is the end of the colour theme.
+% We end it with the following to ensure that our colour theme does not apply to all other modes.
+%
+%    \begin{macrocode}
+\mode<all>
+%    \end{macrocode}
+
+%
+% \iffalse
+%</package>
+% \fi
+%
+% \Finale
+\endinput
