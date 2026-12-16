@@ -1,0 +1,50 @@
+---
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*'
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  colors:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Install LaTeX
+        uses: xu-cheng/texlive-action@v3
+        with:
+          texlive_version: latest
+          run: |
+            apk add --no-cache bash make zip
+            cd colors
+            make zip
+
+      - name: Verify zipped files
+        working-directory: colors
+        run: |
+          shopt -s nullglob
+          zipped=(*.zip)
+
+          if (( ${#zipped[@]} != 1 )); then
+            echo "::error::Expected exactly 1 zipped file, found ${#zipped[@]}"
+            exit 1
+          fi
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: colors/*.zip
+          generate_release_notes: true
+          fail_on_unmatched_files: true
