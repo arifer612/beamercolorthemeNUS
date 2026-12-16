@@ -1,20 +1,19 @@
 ---
-name: Release
+name: Build and Publish
 
 on:
   push:
     tags:
       - 'v*.*'
-
-permissions:
-  contents: write
+    branches:
+      - 'release/v*.*'
 
 defaults:
   run:
     shell: bash
 
 jobs:
-  colors:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -22,7 +21,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install LaTeX
+      - name: Compile Theme
         uses: xu-cheng/texlive-action@v3
         with:
           texlive_version: latest
@@ -31,7 +30,7 @@ jobs:
             cd colors
             make zip
 
-      - name: Verify zipped files
+      - name: Verify Zipped Files
         working-directory: colors
         run: |
           shopt -s nullglob
@@ -41,6 +40,26 @@ jobs:
             echo "::error::Expected exactly 1 zipped file, found ${#zipped[@]}"
             exit 1
           fi
+
+      - name: Upload Zipped Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: theme-zip
+          path: build/*.zip
+          if-no-files-found: error
+
+  publish:
+    runs-on: ubuntu-latest
+    if: github.ref_type == 'tag'
+    needs: build
+    permissions:
+      contents: write
+    steps:
+      - name: Download Zipped Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: theme-zip
+          path: build
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3
