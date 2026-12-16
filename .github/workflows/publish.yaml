@@ -30,7 +30,7 @@ jobs:
             make zip
 
       - name: Verify Zipped Files
-       working-directory: build
+        working-directory: build
         run: |
           shopt -s nullglob
           zipped=(*.zip)
