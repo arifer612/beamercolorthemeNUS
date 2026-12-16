@@ -28,12 +28,27 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Compile Theme
+      - name: Compile Theme, Verify, and Zip
         uses: xu-cheng/texlive-action@v3
+        env:
+          RELEASE_REF: ${{ github.event_name == 'pull_request' && github.base_ref || github.ref_name }}
         with:
           texlive_version: latest
           run: |
             apk add --no-cache bash make zip
+
+            make all
+
+            pkg_version=$(make -s --no-print-directory version)
+            tag_version="${RELEASE_REF#release/}"
+
+            if [ "$pkg_version" != "$tag_version" ]; then
+              echo "::error::Version mismatch: expected $tag_version, found $pkg_version"
+              exit 1
+            fi
+
+            echo "Version verified: $pkg_version"
+
             make zip
 
       - name: Verify Zipped Files
