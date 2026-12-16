@@ -12,8 +12,8 @@ To install the file, you can do either of the following:
 
 *** Download the compiled files
 
-Download the =sty= and other auxiliary theme files (i.e., not README or =pdf=
-documentation), and move them to the root directory of the Beamer project.
+Download the latest zipped release, unzip it, and move the =.sty= file into the
+root directory of the Beamer project.
 
 *** Compile and install the theme
 
