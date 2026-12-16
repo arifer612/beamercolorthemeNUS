@@ -10,7 +10,7 @@ VERS  = $(shell cd $(BUILD) && ltxfileinfo -v $(NAME).sty | sed -e 's/^v//')
 LOCAL = $(shell kpsewhich --var-value TEXMFLOCAL)
 UTREE = $(shell kpsewhich --var-value TEXMFHOME)
 
-.PHONY: all clean distclean buildclean inst install zipper zip
+.PHONY: all clean distclean buildclean inst install version zipper zip
 
 all: $(BUILD)/$(NAME).pdf
 
@@ -44,6 +44,9 @@ install: all
 	sudo cp $(SRC)/$(NAME).dtx $(LOCAL)/source/latex/$(NAME)
 	sudo cp $(BUILD)/$(NAME).sty $(LOCAL)/tex/latex/$(NAME)
 	sudo cp $(BUILD)/$(NAME).pdf $(LOCAL)/doc/latex/$(NAME)
+
+version: all
+	@echo v$(VERS)
 
 zipper: all clean
 	zip -jq $(BUILD)/$(NAME)-$(VERS).zip \
