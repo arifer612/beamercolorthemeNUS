@@ -31,7 +31,7 @@ jobs:
             cd colors
             make zip
 
-      - name: Verify zipped files
+      - name: Verify Zipped Files
         working-directory: colors
         run: |
           shopt -s nullglob
