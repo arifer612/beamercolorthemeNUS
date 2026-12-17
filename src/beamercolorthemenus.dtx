@@ -67,7 +67,7 @@ Running "make install" installs the files in the local TeX tree.
 %</install>
 %<install>\endbatchfile
 %<*internal>
-\usedir{source/latex/beamercolothemenus}
+\usedir{source/latex/beamercolorthemenus}
 \generate{
   \file{\jobname.ins}{\from{\jobname.dtx}{install}}
 }
@@ -91,7 +91,7 @@ Running "make install" installs the files in the local TeX tree.
 %<package>\NeedsTeXFormat{LaTeX2e}[2021/11/02]
 %<package>\ProvidesPackage{beamercolorthemenus}
 %<*package>
-    [2026/05/23 v0.1 beamercolorthemenus: Initial theme]
+    [2026/12/17 v1.0 beamercolorthemenus: First version release]
 %</package>
 %
 %<*driver>
@@ -103,6 +103,7 @@ Running "make install" installs the files in the local TeX tree.
 \RecordChanges
 \begin{document}
   \DocInput{\jobname.dtx}
+  \PrintChanges
 \end{document}
 %</driver>
 % \fi
@@ -119,6 +120,7 @@ Running "make install" installs the files in the local TeX tree.
 %\maketitle
 %
 % \changes{v0.1}{2026/05/23}{First settings}
+% \changes{v1.0}{2026/12/17}{First version release}
 %
 % \begin{abstract}
 % A Beamer color theme following the NUS color reference.
