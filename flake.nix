@@ -23,11 +23,14 @@
           tex = pkgs.texliveBasic.withPackages (ps: with ps; [
             beamer
             hypdoc
+            ltxfileinfo
           ]);
 
           theme = pkgs.stdenvNoCC.mkDerivation {
             pname = name;
             version = "1.0";
+
+            doCheck = true;
 
             outputs = [ "out" "tex" "texdoc" "texsource" ];
 
@@ -47,6 +50,20 @@
               runHook preBuild
               make all
               runHook postBuild
+            '';
+
+            checkPhase = ''
+              runHook preCheck
+
+              pkg_version=$(make -s --no-print-directory version)
+              pkg_version="''${pkg_version#v}"
+
+              if [ "$pkg_version" != "$version" ]; then
+                echo "Version mismatch. flake=$version, dtx=$pkg_version" >&2
+                exit 1
+              fi
+
+              runHook postCheck
             '';
 
             installPhase = ''
