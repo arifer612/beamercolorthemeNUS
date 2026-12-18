@@ -57,3 +57,12 @@ jobs:
           test -s "result-tex/tex/latex/$PKG_NAME/$PKG_NAME.sty"
           test -s "result-texsource/source/latex/$PKG_NAME/$PKG_NAME.dtx"
           test -s "result-texdoc/doc/latex/$PKG_NAME/$PKG_NAME.pdf"
+
+      - name: Verify TeX Live Integration
+        run: |
+          nix build -L --no-update-lock-file '.#packages.${{ matrix.system }}.texlive' --out-link result-texlive
+
+          result=$(result-texlive/bin/kpsewhich "$PKG_NAME.sty")
+          test -n $result
+
+          echo "TeX Live has properly integrated $PKG_NAME"
