@@ -1,0 +1,61 @@
+---
+name: Nix Build
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PKG_NAME: beamercolorthemenus
+
+jobs:
+  build:
+    name: Build (${{ matrix.system }})
+    runs-on: ${{ matrix.runner }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: x86_64-linux
+            runner: ubuntu-26.04
+
+          - system: aarch64-linux
+            runner: ubuntu-26.04-arm
+
+          - system: x86_64-darwin
+            runner: macos-26-intel
+
+          - system: aarch64-darwin
+            runner: macos-26
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: DeterminateSystems/determinate-nix-action@v3.25.0
+
+      - name: Verify Architecture
+        env:
+          SYSTEM: ${{ matrix.system }}
+        run: |
+          actual=$(nix eval --raw --impure --expr builtins.currentSystem)
+          test "$actual" = "$SYSTEM"
+
+      - name: Build Package
+        run: nix build -L --no-update-lock-file .#packages.${{ matrix.system }}.default
+
+      - name: Verify Package
+        run: |
+          ROOT=result/share/texmf
+
+          test -s "$ROOT/tex/latex/$PKG_NAME/$PKG_NAME.sty"
+          test -s "$ROOT/source/latex/$PKG_NAME/$PKG_NAME.dtx"
+          test -s "$ROOT/doc/latex/$PKG_NAME/$PKG_NAME.pdf"
