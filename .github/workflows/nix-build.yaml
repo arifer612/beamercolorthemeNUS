@@ -50,12 +50,10 @@ jobs:
           test "$actual" = "$SYSTEM"
 
       - name: Build Package
-        run: nix build -L --no-update-lock-file .#packages.${{ matrix.system }}.default
+        run: nix build -L --no-update-lock-file '.#packages.${{ matrix.system }}.default^*'
 
       - name: Verify Package
         run: |
-          ROOT=result/share/texmf
-
-          test -s "$ROOT/tex/latex/$PKG_NAME/$PKG_NAME.sty"
-          test -s "$ROOT/source/latex/$PKG_NAME/$PKG_NAME.dtx"
-          test -s "$ROOT/doc/latex/$PKG_NAME/$PKG_NAME.pdf"
+          test -s "result-tex/tex/latex/$PKG_NAME/$PKG_NAME.sty"
+          test -s "result-texsource/source/latex/$PKG_NAME/$PKG_NAME.dtx"
+          test -s "result-texdoc/doc/latex/$PKG_NAME/$PKG_NAME.pdf"
