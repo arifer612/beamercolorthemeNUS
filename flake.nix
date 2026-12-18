@@ -31,6 +31,8 @@
             pname = name;
             version = "1.0";
 
+            outputs = [ "out" "tex" "texdoc" "texsource" ];
+
             src = self;
 
             nativeBuildInputs = [
@@ -48,16 +50,16 @@
             installPhase = ''
               runHook preInstall
 
-              dest="$out/share/texmf"
-
               install -Dm644 build/${name}.sty \
-                "$dest/tex/latex/${name}/${name}.sty"
+                "$tex/tex/latex/${name}/${name}.sty"
 
               install -Dm644 src/${name}.dtx \
-                "$dest/source/latex/${name}/${name}.dtx"
+                "$texsource/source/latex/${name}/${name}.dtx"
 
               install -Dm644 build/${name}.pdf \
-                "$dest/doc/latex/${name}/${name}.pdf"
+                "$texdoc/doc/latex/${name}/${name}.pdf"
+
+              mkdir -p "$out"
 
               runHook postInstall
             '';
