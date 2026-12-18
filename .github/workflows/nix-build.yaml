@@ -29,9 +29,6 @@ jobs:
           - system: aarch64-linux
             runner: ubuntu-26.04-arm
 
-          - system: x86_64-darwin
-            runner: macos-26-intel
-
           - system: aarch64-darwin
             runner: macos-26
 
