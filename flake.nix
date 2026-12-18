@@ -25,9 +25,8 @@
             beamer
             hypdoc
           ]);
-        in
-        {
-          default = pkgs.stdenvNoCC.mkDerivation {
+
+          theme = pkgs.stdenvNoCC.mkDerivation {
             pname = name;
             version = "1.0";
 
@@ -39,6 +38,10 @@
               tex
               pkgs.gnumake
               pkgs.bash
+            ];
+
+            passthru.tlDeps = ps: [
+              ps.beamer
             ];
 
             buildPhase = ''
@@ -64,6 +67,13 @@
               runHook postInstall
             '';
           };
+        in
+        {
+          default = theme;
+
+          texlive = pkgs.texliveBasic.withPackages (_: [
+            theme
+          ]);
         });
     };
 }
