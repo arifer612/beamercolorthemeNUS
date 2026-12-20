@@ -38,9 +38,11 @@
 
             nativeBuildInputs = [
               tex
-              pkgs.gnumake
-              pkgs.bash
-            ];
+            ] ++ (with pkgs; [
+              gnumake
+              bash
+              zip
+            ]);
 
             passthru.tlDeps = ps: [
               ps.beamer
