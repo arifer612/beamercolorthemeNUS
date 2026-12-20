@@ -38,9 +38,11 @@
 
             nativeBuildInputs = [
               tex
-              pkgs.gnumake
-              pkgs.bash
-            ];
+            ] ++ (with pkgs; [
+              gnumake
+              bash
+              zip
+            ]);
 
             passthru.tlDeps = ps: [
               ps.beamer
@@ -48,7 +50,7 @@
 
             buildPhase = ''
               runHook preBuild
-              make all
+              make V=1 all
               runHook postBuild
             '';
 
