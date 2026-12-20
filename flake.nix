@@ -23,6 +23,7 @@
           tex = pkgs.texliveBasic.withPackages (ps: with ps; [
             beamer
             hypdoc
+            latexmk
             ltxfileinfo
           ]);
 
