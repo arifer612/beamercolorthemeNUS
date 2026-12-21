@@ -211,7 +211,7 @@ Running "make install" installs the files in the local TeX tree.
 %    \begin{macrocode}
 \setbeamercolor*{normal text}{fg=black,bg=white}
 \setbeamercolor*{alerted text}{fg=nusred}
-\setbeamercolor*{example text}{fg=black}
+\setbeamercolor*{example text}{fg=black,bg=nuslightgreen}
 \setbeamercolor*{structure}{fg=black}
 \setbeamercolor*{title}{fg=white,bg=nusblue}
 \setbeamercolor*{author}{fg=black}
@@ -246,9 +246,10 @@ Running "make install" installs the files in the local TeX tree.
 % \end{macro}
 %
 %    \begin{macrocode}
+\setbeamerfont{title}{size=\large}
 \setbeamerfont{alerted text}{series=\beamer@bftext@only}
-\setbeamerfont{frametitle}{series=\beamer@bftext@only}
-\setbeamerfont{block title}{series=\centering\beamer@bftext@only}
+\setbeamerfont{frametitle}{size=\large,series=\beamer@bftext@only}
+\setbeamerfont{block title}{size=\normalsize,series=\beamer@bftext@only}
 \setbeamerfont{framesubtitle}{series=\mdseries}
 \setbeamerfont{footline}{size=\scriptsize}
 %    \end{macrocode}
@@ -296,12 +297,12 @@ Running "make install" installs the files in the local TeX tree.
 % Here, we define the colours for blocks.
 %
 %    \begin{macrocode}
-\setbeamercolor*{block body}{}
+\setbeamercolor*{block body}{parent=structure,bg=nusorange!20!white}
 \setbeamercolor*{block body alerted}{}
-\setbeamercolor*{block body example}{}
-\setbeamercolor*{block title}{parent=structure}
+\setbeamercolor*{block body example}{parent=example text}
+\setbeamercolor*{block title}{fg=white,bg=nusyellow}
 \setbeamercolor*{block title alerted}{parent=alerted text}
-\setbeamercolor*{block title example}{parent=example text}
+\setbeamercolor*{block title example}{fg=white,bg=nusdarkgreen}
 \setbeamercolor*{titlelike}{parent=structure}
 %    \end{macrocode}
 %
