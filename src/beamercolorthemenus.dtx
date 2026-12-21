@@ -6,7 +6,7 @@
 %<*readme>
 |
 -------------------:| ----------------------------------------------------------
-beamercolorthemenus:| NUS color theme for Beamer
+beamercolorthemeNUS:| NUS color theme for Beamer
              Author:| Arif Er
              E-mail:| er.arif@nus.edu.sg
             License:| Released under the LaTeX Project Public License v1.3c or later
@@ -28,7 +28,7 @@ A Beamer color theme following the NUS color reference.
 \askforoverwritefalse
 \preamble
 -------------------:| ----------------------------------------------------------
-beamercolorthemenus:| NUS color theme for Beamer
+beamercolorthemeNUS:| NUS color theme for Beamer
              Author:| Arif Er
              E-mail:| er.arif@nus.edu.sg
             License:| Released under the LaTeX Project Public License v1.3c or later
@@ -53,26 +53,26 @@ http://www.latex-project.org/lppl.txt
 This work is "maintained" (as per LPPL maintenance status) by
 Arif Er.
 
-This work consists of the file beamercolorthemenus.dtx and a Makefile.
-Running "make" generates the derived files README, beamercolorthemenus.pdf and beamercolorthemenus.sty.
+This work consists of the file beamercolorthemeNUS.dtx and a Makefile.
+Running "make" generates the derived files README, beamercolorthemeNUS.pdf and beamercolorthemeNUS.sty.
 Running "make inst" installs the files in the user's TeX tree.
 Running "make install" installs the files in the local TeX tree.
 
 \endpostamble
 
-\usedir{tex/latex/beamercolorthemenus}
+\usedir{tex/latex/beamercolorthemeNUS}
 \generate{
   \file{\jobname.sty}{\from{\jobname.dtx}{package}}
 }
 %</install>
 %<install>\endbatchfile
 %<*internal>
-\usedir{source/latex/beamercolorthemenus}
+\usedir{source/latex/beamercolorthemeNUS}
 \generate{
   \file{\jobname.ins}{\from{\jobname.dtx}{install}}
 }
 \nopreamble\nopostamble
-\usedir{doc/latex/beamercolorthemenus}
+\usedir{doc/latex/beamercolorthemeNUS}
 \generate{
   \file{README.txt}{\from{\jobname.dtx}{readme}}
 }
@@ -89,9 +89,9 @@ Running "make install" installs the files in the local TeX tree.
 \ProvidesFile{\jobname.dtx}
 %</driver>
 %<package>\NeedsTeXFormat{LaTeX2e}[2021/11/02]
-%<package>\ProvidesPackage{beamercolorthemenus}
+%<package>\ProvidesPackage{beamercolorthemeNUS}
 %<*package>
-    [2026/12/21 v2.0.0 beamercolorthemenus: NUS color theme for Beamer]
+    [2026/12/21 v2.0.0 beamercolorthemeNUS: NUS color theme for Beamer]
 %</package>
 %
 %<*driver>
@@ -111,7 +111,7 @@ Running "make install" installs the files in the local TeX tree.
 % \GetFileInfo{\jobname.dtx}
 % \DoNotIndex{\newcommand,\newenvironment}
 %
-%\title{\textsf{beamercolorthemenus} --- A Beamer Color Theme\thanks{This file
+%\title{\textsf{beamercolorthemeNUS} --- A Beamer Color Theme\thanks{This file
 %   describes version \fileversion, last revised \filedate.}
 %}
 %\author{Arif Er\thanks{E-mail: er.arif@nus.edu.sg}}
@@ -136,7 +136,7 @@ Running "make install" installs the files in the local TeX tree.
 %
 % To add this to your Beamer presentation, simply add the following in the preamble:
 % \begin{verbatim}
-% \usecolortheme{nus}
+% \usecolortheme{NUS}
 % \end{verbatim}
 %
 %
