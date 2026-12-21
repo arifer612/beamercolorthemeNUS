@@ -1,4 +1,4 @@
-NAME  = beamercolorthemenus
+NAME  = beamercolorthemeNUS
 SHELL = bash
 
 SRC   = src

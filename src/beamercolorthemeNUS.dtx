@@ -6,7 +6,7 @@
 %<*readme>
 |
 -------------------:| ----------------------------------------------------------
-beamercolorthemenus:| NUS color theme for Beamer
+beamercolorthemeNUS:| NUS color theme for Beamer
              Author:| Arif Er
              E-mail:| er.arif@nus.edu.sg
             License:| Released under the LaTeX Project Public License v1.3c or later
@@ -28,7 +28,7 @@ A Beamer color theme following the NUS color reference.
 \askforoverwritefalse
 \preamble
 -------------------:| ----------------------------------------------------------
-beamercolorthemenus:| NUS color theme for Beamer
+beamercolorthemeNUS:| NUS color theme for Beamer
              Author:| Arif Er
              E-mail:| er.arif@nus.edu.sg
             License:| Released under the LaTeX Project Public License v1.3c or later
@@ -53,26 +53,26 @@ http://www.latex-project.org/lppl.txt
 This work is "maintained" (as per LPPL maintenance status) by
 Arif Er.
 
-This work consists of the file beamercolorthemenus.dtx and a Makefile.
-Running "make" generates the derived files README, beamercolorthemenus.pdf and beamercolorthemenus.sty.
+This work consists of the file beamercolorthemeNUS.dtx and a Makefile.
+Running "make" generates the derived files README, beamercolorthemeNUS.pdf and beamercolorthemeNUS.sty.
 Running "make inst" installs the files in the user's TeX tree.
 Running "make install" installs the files in the local TeX tree.
 
 \endpostamble
 
-\usedir{tex/latex/beamercolorthemenus}
+\usedir{tex/latex/beamercolorthemeNUS}
 \generate{
   \file{\jobname.sty}{\from{\jobname.dtx}{package}}
 }
 %</install>
 %<install>\endbatchfile
 %<*internal>
-\usedir{source/latex/beamercolorthemenus}
+\usedir{source/latex/beamercolorthemeNUS}
 \generate{
   \file{\jobname.ins}{\from{\jobname.dtx}{install}}
 }
 \nopreamble\nopostamble
-\usedir{doc/latex/beamercolorthemenus}
+\usedir{doc/latex/beamercolorthemeNUS}
 \generate{
   \file{README.txt}{\from{\jobname.dtx}{readme}}
 }
@@ -89,9 +89,9 @@ Running "make install" installs the files in the local TeX tree.
 \ProvidesFile{\jobname.dtx}
 %</driver>
 %<package>\NeedsTeXFormat{LaTeX2e}[2021/11/02]
-%<package>\ProvidesPackage{beamercolorthemenus}
+%<package>\ProvidesPackage{beamercolorthemeNUS}
 %<*package>
-    [2026/12/17 v1.0 beamercolorthemenus: First version release]
+    [2026/12/21 v2.0.0 beamercolorthemeNUS: NUS color theme for Beamer]
 %</package>
 %
 %<*driver>
@@ -111,7 +111,7 @@ Running "make install" installs the files in the local TeX tree.
 % \GetFileInfo{\jobname.dtx}
 % \DoNotIndex{\newcommand,\newenvironment}
 %
-%\title{\textsf{beamercolorthemenus} --- A Beamer Color Theme\thanks{This file
+%\title{\textsf{beamercolorthemeNUS} --- A Beamer Color Theme\thanks{This file
 %   describes version \fileversion, last revised \filedate.}
 %}
 %\author{Arif Er\thanks{E-mail: er.arif@nus.edu.sg}}
@@ -121,6 +121,7 @@ Running "make install" installs the files in the local TeX tree.
 %
 % \changes{v0.1}{2026/05/23}{First settings}
 % \changes{v1.0}{2026/12/17}{First version release}
+% \changes{v2.0.0}{2026/12/21}{New color scheme from 2026 presentations}
 %
 % \begin{abstract}
 % A Beamer color theme following the NUS color reference.
@@ -135,19 +136,19 @@ Running "make install" installs the files in the local TeX tree.
 %
 % To add this to your Beamer presentation, simply add the following in the preamble:
 % \begin{verbatim}
-% \usecolortheme{nus}
+% \usecolortheme{NUS}
 % \end{verbatim}
 %
 %
 % \StopEventually{}
 %
-% \section{Colour Definitions}
+% \section{Color Definitions}
 %
 % \iffalse
 %<*package>
 % \fi
 %
-% We define the colours using both RGB and CMYK codes.
+% We define the colors using both RGB and CMYK codes.
 %
 %    \begin{macrocode}
 \RequirePackage{xcolor}
@@ -182,7 +183,7 @@ Running "make install" installs the files in the local TeX tree.
     }
 %    \end{macrocode}
 %
-% \subsection{Additional colours}
+% \subsection{Additional colors}
 %
 %    \begin{macrocode}
 \definecolorset{RGB/cmyk}{nus}{}{%
@@ -196,21 +197,21 @@ Running "make install" installs the files in the local TeX tree.
 %
 % \section{Beamer Settings}
 %
-% Here, we finally set the default colour theming.
-% This colour theme is only valid for the \verb|presentation| mode.
+% Here, we finally set the default color theming.
+% This color theme is only valid for the \verb|presentation| mode.
 %
 %    \begin{macrocode}
 \mode<presentation>
 %    \end{macrocode}
 %
-% \subsection{Text Colours}
+% \subsection{Text Colors}
 %
-% These are the colours for the different text types.
+% These are the colors for the different text types.
 %
 %    \begin{macrocode}
 \setbeamercolor*{normal text}{fg=black,bg=white}
 \setbeamercolor*{alerted text}{fg=nusred}
-\setbeamercolor*{example text}{fg=black}
+\setbeamercolor*{example text}{fg=black,bg=nuslightgreen}
 \setbeamercolor*{structure}{fg=black}
 \setbeamercolor*{title}{fg=white,bg=nusblue}
 \setbeamercolor*{author}{fg=black}
@@ -245,22 +246,23 @@ Running "make install" installs the files in the local TeX tree.
 % \end{macro}
 %
 %    \begin{macrocode}
+\setbeamerfont{title}{size=\large}
 \setbeamerfont{alerted text}{series=\beamer@bftext@only}
-\setbeamerfont{frametitle}{series=\beamer@bftext@only}
-\setbeamerfont{block title}{series=\centering\beamer@bftext@only}
+\setbeamerfont{frametitle}{size=\large,series=\beamer@bftext@only}
+\setbeamerfont{block title}{size=\normalsize,series=\beamer@bftext@only}
 \setbeamerfont{framesubtitle}{series=\mdseries}
 \setbeamerfont{footline}{size=\scriptsize}
 %    \end{macrocode}
 %
-% \subsection{Colour Themes}
+% \subsection{Color Themes}
 %
-% These are the colours for the different segments of the presentation.
+% These are the colors for the different segments of the presentation.
 %
 % \subsubsection{Header/Footer}
 %
-% The pallete can be understood as a list of four colours.
-% When there are multiple colour boxes in the header or footer, the colours are determined by the palette; the left most colour box will follow the ``primary'' palette, the next colour box will follow the ``secondary'' palette, and so on.
-% Here, we define the colours for this palette.
+% The pallete can be understood as a list of four colors.
+% When there are multiple color boxes in the header or footer, the colors are determined by the palette; the left most color box will follow the ``primary'' palette, the next color box will follow the ``secondary'' palette, and so on.
+% Here, we define the colors for this palette.
 %
 %    \begin{macrocode}
 \setbeamercolor{palette primary}{fg=nusblue,bg=white}
@@ -271,8 +273,8 @@ Running "make install" installs the files in the local TeX tree.
 %
 % \subsubsection{Sidebar}
 %
-% The sidebar behaves just like the header and footer, where if there are multiple colour boxes, their colours are determined by a palette.
-% Here, we define the colours for this sidebar palette.
+% The sidebar behaves just like the header and footer, where if there are multiple color boxes, their colors are determined by a palette.
+% Here, we define the colors for this sidebar palette.
 %
 %    \begin{macrocode}
 \setbeamercolor{sidebar}{bg=black!20}
@@ -284,7 +286,7 @@ Running "make install" installs the files in the local TeX tree.
 %
 % \subsubsection{Item}
 %
-% The colour for bullet points.
+% The color for bullet points.
 %
 %    \begin{macrocode}
 \setbeamercolor{item projected}{fg=black,bg=black!20}
@@ -292,22 +294,22 @@ Running "make install" installs the files in the local TeX tree.
 %
 % \subsubsection{Block}
 %
-% Here, we define the colours for blocks.
+% Here, we define the colors for blocks.
 %
 %    \begin{macrocode}
-\setbeamercolor*{block body}{}
+\setbeamercolor*{block body}{parent=structure,bg=nusorange!20!white}
 \setbeamercolor*{block body alerted}{}
-\setbeamercolor*{block body example}{}
-\setbeamercolor*{block title}{parent=structure}
+\setbeamercolor*{block body example}{parent=example text}
+\setbeamercolor*{block title}{fg=white,bg=nusyellow}
 \setbeamercolor*{block title alerted}{parent=alerted text}
-\setbeamercolor*{block title example}{parent=example text}
+\setbeamercolor*{block title example}{fg=white,bg=nusdarkgreen}
 \setbeamercolor*{titlelike}{parent=structure}
 %    \end{macrocode}
 %
 % \section{End of Theme}
 %
-% This is the end of the colour theme.
-% We end it with the following to ensure that our colour theme does not apply to all other modes.
+% This is the end of the color theme.
+% We end it with the following to ensure that our color theme does not apply to all other modes.
 %
 %    \begin{macrocode}
 \mode<all>

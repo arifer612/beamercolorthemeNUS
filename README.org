@@ -1,6 +1,6 @@
-#+title: beamercolorthemenus --- A Beamer colour theme following the NUS colour reference
+#+title: beamercolorthemeNUS --- A Beamer color theme following the NUS color reference
 
-This repository contains the NUS Beamer colour theme.
+This repository contains the NUS Beamer color theme.
 
 The main file of the repository is the =dtx= file, which will then be used to build
 the corresponding =sty= and all other auxiliary files necessary for the theme to
@@ -14,15 +14,15 @@ To install the file, you can do either of the following:
 
 Add the following flake input:
 #+begin_src nix
-inputs.beamercolorthemenus.url = "github:arifer612/beamercolorthemenus";
+inputs.beamercolorthemeNUS.url = "github:arifer612/beamercolorthemeNUS";
 #+end_src
 
-Installing the colour theme is as easy as adding the following to your TeX
+Installing the color theme is as easy as adding the following to your TeX
 configuration:
 #+begin_src nix
 pkgs.texliveBasic.withPackages (ps: [
   ... # Other TeX packages
-  inputs.beamercolorthemenus.packages.${system}.default
+  inputs.beamercolorthemeNUS.packages.${system}.default
 ])
 #+end_src
 
@@ -35,8 +35,8 @@ root directory of the Beamer project.
 
 Clone the repo:
 #+begin_src sh
-git clone --depth 1 https://github.com/arifer612/beamercolorthemenus.git
-cd beamercolorthemenus
+git clone --depth 1 https://github.com/arifer612/beamercolorthemeNUS.git
+cd beamercolorthemeNUS
 #+end_src
 
 Install the files to your local =TEXMFHOME= directory:
@@ -57,7 +57,7 @@ approach.
 
 *** Local Development
 
-For users interested in developing the colour theme locally, the minimum system
+For users interested in developing the color theme locally, the minimum system
 required is one with:
 - =bash=
 - =make=
@@ -92,7 +92,7 @@ To verify that the theme integrates with TeX Live, from the project's root
 directory, run:
 #+begin_src sh
 nix build -L --no-update-lock-file .#texlive --out-link result-texlive
-result-texlive/bin/kpsewhich beamercolorthemenus.sty
+result-texlive/bin/kpsewhich beamercolorthemeNUS.sty
 #+end_src
 The output of the last command should be the path of the =.sty= file which has
 been successfully integrated into a test TeX Live distribution. Otherwise,

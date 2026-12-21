@@ -1,5 +1,5 @@
 {
-  description = "NUS Beamer colour theme";
+  description = "NUS Beamer color theme";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -15,7 +15,7 @@
         nixpkgs.lib.genAttrs systems
           (system: f nixpkgs.legacyPackages.${system});
 
-      name = "beamercolorthemenus";
+      name = "beamercolorthemeNUS";
     in
     {
       packages = forAllSystems (pkgs:
@@ -29,7 +29,7 @@
 
           theme = pkgs.stdenvNoCC.mkDerivation {
             pname = name;
-            version = "1.0";
+            version = "2.0.0";
 
             doCheck = true;
 
