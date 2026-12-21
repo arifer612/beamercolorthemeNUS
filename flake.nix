@@ -1,5 +1,5 @@
 {
-  description = "NUS Beamer colour theme";
+  description = "NUS Beamer color theme";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
