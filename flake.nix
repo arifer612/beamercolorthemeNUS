@@ -15,7 +15,7 @@
         nixpkgs.lib.genAttrs systems
           (system: f nixpkgs.legacyPackages.${system});
 
-      name = "beamercolorthemenus";
+      name = "beamercolorthemeNUS";
     in
     {
       packages = forAllSystems (pkgs:
